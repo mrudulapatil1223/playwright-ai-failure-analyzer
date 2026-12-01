@@ -1,0 +1,44 @@
+name: TestInsight CI
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  AI_PROVIDER: offline
+jobs:
+  normal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test:analyzer
+      - run: npm test
+      - run: npm run report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normal-reports
+          path: artifacts/reports
+  intentional-demonstrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:demo-failures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intentional-demo-reports
+          path: artifacts/reports

@@ -1,0 +1,252 @@
+:root {
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: #13243b;
+  background: #f2f5fb;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #142747;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem max(1.25rem, calc((100vw - 1220px) / 2));
+  gap: 0.75rem;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.brand b {
+  color: #9dc4ff;
+}
+.logo {
+  padding: 0.3rem 0.4rem;
+  margin-right: 0.7rem;
+  border-radius: 0.35rem;
+  background: #d7e6ff;
+  color: #142747;
+  font-size: 0.85rem;
+}
+.header-note {
+  font-size: 0.875rem;
+  color: #d7e6ff;
+}
+main {
+  max-width: 1260px;
+  margin: auto;
+  padding: 2rem 1.25rem 3rem;
+}
+h1 {
+  margin: 0;
+  letter-spacing: -0.045em;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+h2 {
+  font-size: 1.13rem;
+  margin: 0 0 0.9rem;
+}
+.intro,
+.empty,
+small {
+  color: #4d6079;
+}
+.intro {
+  margin: 0.25rem 0 1.4rem;
+}
+.panel {
+  border: 1px solid #dbe3f0;
+  background: #fff;
+  border-radius: 0.8rem;
+  padding: 1rem 1.15rem;
+  min-width: 0;
+}
+.filters,
+.metrics,
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  align-items: end;
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+input,
+select,
+button {
+  font: inherit;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #a8b7cd;
+  background: #fff;
+  color: inherit;
+}
+select {
+  appearance: none;
+  padding-right: 1.7rem;
+  background:
+    linear-gradient(45deg, transparent 50%, #4d6079 50%) right 11px center/5px
+      5px no-repeat,
+    linear-gradient(135deg, #4d6079 50%, transparent 50%) right 6px center/5px
+      5px no-repeat;
+}
+button {
+  background: #2457b4;
+  border: 1px solid #2457b4;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+}
+.secondary {
+  background: #fff;
+  color: #2457b4;
+}
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #4292ed;
+  outline-offset: 2px;
+}
+.metrics {
+  grid-template-columns: repeat(4, 1fr);
+}
+.metric span {
+  display: block;
+  color: #4d6079;
+  font-size: 0.875rem;
+}
+.metric strong {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+.grid {
+  grid-template-columns: 1fr 1fr;
+}
+.empty {
+  margin: 0.6rem 0;
+}
+.bars,
+.flakes {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem;
+  margin: 0.65rem 0;
+}
+.track {
+  height: 0.45rem;
+  border-radius: 0.35rem;
+  background: #edf2fa;
+  grid-column: 1/-1;
+}
+.track i {
+  display: block;
+  background: #376bca;
+  height: 100%;
+  border-radius: inherit;
+}
+.flakes li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+th,
+td {
+  border-bottom: 1px solid #e2e9f4;
+  padding: 0.65rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th {
+  background: #f2f5fb;
+  color: #344966;
+}
+td p,
+td li {
+  max-width: 35rem;
+}
+.status {
+  display: inline-block;
+  white-space: nowrap;
+  background: #edf2fa;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+}
+.passed {
+  background: #e1f4ec;
+  color: #146149;
+}
+.failed,
+.timedOut {
+  background: #ffe8e8;
+  color: #972626;
+}
+.run,
+small {
+  font-size: 0.8rem;
+}
+.run {
+  min-width: 8rem;
+}
+summary {
+  cursor: pointer;
+  color: #214fa2;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 460px) {
+  .header-note {
+    display: none;
+  }
+  main {
+    padding-inline: 0.75rem;
+  }
+}
