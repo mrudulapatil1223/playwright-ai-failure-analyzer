@@ -28,3 +28,35 @@ tmp/
 .cache/
 .DS_Store
 Thumbs.db
+
+# Local environments and package credentials
+.npmrc
+.pypirc
+.netrc
+.venv/
+venv/
+__pycache__/
+
+# Playwright authentication and local traces
+/screenshots/
+/traces/
+*.trace
+*.har
+trace.zip
+
+# Private keys and local certificates
+*.pem
+*.key
+*.privkey
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Local execution reports
+/reports/

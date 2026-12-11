@@ -1,6 +1,10 @@
 # TestInsight AI
 
+[![CI status](https://github.com/mrudulapatil1223/playwright-ai-failure-analyzer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mrudulapatil1223/playwright-ai-failure-analyzer/actions/workflows/ci.yml)
+
 TestInsight AI records Playwright execution evidence, classifies failures, and compares results across runs. It helps engineers decide what to investigate after a failure. Playwright supplies the original status, and every attempt retains that status even when an AI diagnosis proposes a different category.
+
+[Sample execution report](docs/sample-execution.md).
 
 ## Getting started
 
@@ -84,6 +88,12 @@ Copy `.env.example` to `.env` when overriding defaults.
 
 Each request has a configurable `AI_TIMEOUT_MS` and up to two retries for transient conditions. Long rate-limit waits, invalid output, timeouts, and missing configuration can trigger an offline fallback with a reason. Reports identify the provider and distinguish the deterministic category from the proposed diagnosis. Confidence is an estimate. Review evidence and recommendations before making changes. Model output is inert text.
 
+The default Playwright suite and GitHub Actions use offline analysis. Analyzer tests use mocked OpenAI and Ollama responses, so those results require no API key or paid service.
+
+For an explicitly authorized live OpenAI run, put the key in your ignored local `.env` as `OPENAI_API_KEY`, set `OPENAI_MODEL`, and choose `AI_PROVIDER=openai`. Run `npm run analyze:ai -- <run-id>` against a synthetic failure run. A report marked offline fallback provides no live verification.
+
+If you add a manual live GitHub Actions job, create a repository secret named `OPENAI_API_KEY` under **Settings → Secrets and variables → Actions → Secrets** and a repository variable named `OPENAI_MODEL` under **Variables**. Pass the secret through the live step's environment as `OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}` and gate the step on explicit authorization and a configured key. The current CI workflow runs offline and does not consume this secret.
+
 ## Verified demonstration
 
 On December 1, 2026, all 49 normal tests passed. The intentional suite recorded 12 expected failures, and the wrapper verified their categories and all four report files. Offline analysis regenerated those reports with the OpenAI key unset. The [verification record](docs/verification.md) includes the commands, run IDs, and results.
@@ -113,3 +123,15 @@ The collector retains bounded browser error and warning messages, failed request
 The Express server listens on loopback. Authentication and user storage are for demonstrations and reset with the server. SQLite history is local and CI uses the offline provider. The dashboard build contains the frontend and needs the Express API at the same origin when served outside the Vite development server. The analytics API and exports are intended for trusted local use. Redaction is pattern-based. Review evidence before sharing it or sending it to a configured provider. Timeouts and underlying application defects may have similar symptoms. Engineers should verify the proposed cause using application logs and a repeatable reproduction.
 
 Future improvements include retention controls, shared deployments with access controls, and richer evidence correlation across service logs.
+
+### Author & Copyright
+
+Developed by Mrudula Patil.
+
+GitHub: [https://github.com/mrudulapatil1223](https://github.com/mrudulapatil1223)
+
+Copyright © 2026 Mrudula Patil. All rights reserved.
+
+This project is developed as a professional portfolio to demonstrate software quality engineering, automation testing and AI testing skills, as applicable to the project.
+
+Unauthorized reproduction, redistribution or commercial use is prohibited, except as permitted by applicable law or GitHub's Terms of Service.
